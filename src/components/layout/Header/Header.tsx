@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { BrandMark } from '../../BrandMark'
 import type { Picture } from '../../../types/image'
 import { NavMenu } from '../NavMenu/NavMenu'
@@ -8,11 +8,12 @@ interface HeaderProps {
   picture: Picture
   alt: string
   heading: string
-  eyebrow?: string
+  eyebrow?: ReactNode
+  eyebrowStyle?: 'italic' | 'normal'
 }
 
 /** Full-bleed page banner: arched brand mark, explore toggle, and a centered heading over a per-page photo. */
-export function Header({ picture, alt, heading, eyebrow }: HeaderProps) {
+export function Header({ picture, alt, heading, eyebrow, eyebrowStyle = 'italic' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -33,7 +34,7 @@ export function Header({ picture, alt, heading, eyebrow }: HeaderProps) {
         </S.MenuAnchor>
       </S.TopBar>
       <S.Heading>{heading}</S.Heading>
-      {eyebrow && <S.Eyebrow>{eyebrow}</S.Eyebrow>}
+      {eyebrow && <S.Eyebrow $fontStyle={eyebrowStyle}>{eyebrow}</S.Eyebrow>}
     </S.Banner>
   )
 }

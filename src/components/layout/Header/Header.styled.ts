@@ -64,7 +64,7 @@ export const Heading = styled.h1`
   font-size: clamp(2rem, 6vw, 3.75rem);
 `
 
-export const Eyebrow = styled.p`
+export const Eyebrow = styled.p<{ $fontStyle: 'italic' | 'normal' }>`
   position: absolute;
   left: 50%;
   bottom: clamp(2rem, 7vw, 3.75rem);
@@ -74,7 +74,7 @@ export const Eyebrow = styled.p`
   width: 90%;
   text-align: center;
   font-family: ${({ theme }) => theme.fonts.serif};
-  font-style: italic;
+  font-style: ${({ $fontStyle }) => $fontStyle};
   font-size: clamp(0.9rem, 1.5vw, 1.125rem);
   color: ${({ theme }) => theme.colors.ivory};
 `

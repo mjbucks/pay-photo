@@ -1,11 +1,21 @@
-import { NotBuiltNotice } from '../../components/layout/NotBuiltNotice'
+import { Header } from '../../components/layout/Header/Header'
 import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection'
+import { headerImages } from '../../content/images/headers'
+import { GallerySection } from './GallerySection'
+import { PricingSection } from './PricingSection'
 
-// Page design hasn't been provided yet; the testimonials carousel is in ahead of the rest.
 export function Weddings() {
   return (
     <>
-      <NotBuiltNotice />
+      <Header
+        picture={headerImages.weddings.picture}
+        alt={headerImages.weddings.alt}
+        heading="weddings"
+        eyebrow={<a href="#pricing">View Pricing at the bottom</a>}
+        eyebrowStyle="normal"
+      />
+      <GallerySection />
+      <PricingSection />
       <TestimonialsSection priorityCategory="wedding" />
     </>
   )
