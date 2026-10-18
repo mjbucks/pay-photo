@@ -1,8 +1,8 @@
 import { Header } from '../../components/layout/Header/Header'
+import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection'
 import { headerImages } from '../../content/images/headers'
 import { CollectionsSection } from './CollectionsSection'
 import { IntroSection } from './IntroSection'
-import { KindWordsSection } from './KindWordsSection'
 import { MemoriesSection } from './MemoriesSection'
 import { MomentsSection } from './MomentsSection'
 
@@ -19,7 +19,7 @@ export function Home() {
       <CollectionsSection />
       <MemoriesSection />
       <IntroSection />
-      <KindWordsSection />
+      <TestimonialsSection />
     </>
   )
 }

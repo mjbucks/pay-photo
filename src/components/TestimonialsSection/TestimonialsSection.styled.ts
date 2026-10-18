@@ -78,8 +78,8 @@ export const Category = styled.p`
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
 `
 
-// Font size is set per-quote (see quoteFontSize in KindWordsSection.tsx) so every card can share
-// the same fixed height: long reviews shrink to fit it, short ones grow to fill it.
+// Font size is set per-quote (see quoteFontSize in TestimonialsSection.tsx) so every card can
+// share the same fixed height: long reviews shrink to fit it, short ones grow to fill it.
 export const Quote = styled.p<{ $fontSize: string }>`
   margin: 0;
   text-align: left;

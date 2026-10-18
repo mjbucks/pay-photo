@@ -1,11 +1,12 @@
+export type TestimonialCategory = 'wedding' | 'couple' | 'senior'
+
 export interface Testimonial {
-  category: string
+  category: TestimonialCategory
   quote: string
 }
 
-// Pairs of client reviews for the "kind words" carousel on the home page — one pair per shoot
-// type, swiped between with the prev/next arrows. An empty quote (e.g. the second senior review)
-// renders as-is until that testimonial is written.
+// Pairs of client reviews for the "kind words" carousel shown at the bottom of every page — one
+// pair per shoot type, swiped between with the prev/next arrows.
 export const testimonialPairs: [Testimonial, Testimonial][] = [
   [
     {
@@ -39,7 +40,8 @@ export const testimonialPairs: [Testimonial, Testimonial][] = [
     },
     {
       category: 'senior',
-      quote: '...',
+      quote:
+        "I had the best time getting my senior pictures done with Payton! She made everything feel so easy and comfortable, and I never felt awkward even though I'm definitely not a model lol. She had so many cute ideas for poses and locations, and the pictures turned out SO good. I'm obsessed with how natural they look and I feel like she captured me perfectly. I would 100% recommend her to anyone!",
     },
   ],
 ]

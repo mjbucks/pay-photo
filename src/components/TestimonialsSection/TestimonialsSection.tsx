@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { ArrowRightIcon } from '../../components/icons/ArrowRightIcon'
-import { testimonialPairs } from '../../content/testimonials'
-import * as S from './KindWordsSection.styled'
+import { ArrowRightIcon } from '../icons/ArrowRightIcon'
+import { testimonialPairs, type TestimonialCategory } from '../../content/testimonials'
+import * as S from './TestimonialsSection.styled'
 
 const MIN_QUOTE_FONT_REM = 0.9
 const MAX_QUOTE_FONT_REM = 1.7
@@ -14,12 +14,37 @@ function quoteFontSize(quote: string): string {
   return `${rem.toFixed(2)}rem`
 }
 
+function shuffled<T>(items: T[]): T[] {
+  const result = [...items]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
+// Orders the review pairs for display: when a priority category is given (the page's own shoot
+// type), its pair goes first and the rest follow in random order; otherwise all pairs are shuffled.
+function orderPairs(priorityCategory?: TestimonialCategory) {
+  if (!priorityCategory) return shuffled(testimonialPairs)
+
+  const matching = testimonialPairs.filter((pair) => pair[0].category === priorityCategory)
+  const rest = shuffled(testimonialPairs.filter((pair) => pair[0].category !== priorityCategory))
+  return [...matching, ...rest]
+}
+
+interface TestimonialsSectionProps {
+  /** Shoot type this page is about — its reviews are shown first. Omit to show all in random order. */
+  priorityCategory?: TestimonialCategory
+}
+
 /** "Kind words" testimonials carousel: prev/next arrows swipe between review pairs by shoot type. */
-export function KindWordsSection() {
+export function TestimonialsSection({ priorityCategory }: TestimonialsSectionProps) {
+  const [pairs] = useState(() => orderPairs(priorityCategory))
   const [pairIndex, setPairIndex] = useState(0)
 
-  const showPrev = () => setPairIndex((index) => (index - 1 + testimonialPairs.length) % testimonialPairs.length)
-  const showNext = () => setPairIndex((index) => (index + 1) % testimonialPairs.length)
+  const showPrev = () => setPairIndex((index) => (index - 1 + pairs.length) % pairs.length)
+  const showNext = () => setPairIndex((index) => (index + 1) % pairs.length)
 
   return (
     <S.Section>
@@ -44,7 +69,7 @@ export function KindWordsSection() {
         </S.NavButton>
 
         <S.Cards>
-          {testimonialPairs[pairIndex].map((testimonial, index) => (
+          {pairs[pairIndex].map((testimonial, index) => (
             <S.Card key={index}>
               <S.Category>{testimonial.category}</S.Category>
               <S.Quote $fontSize={quoteFontSize(testimonial.quote)}>{testimonial.quote}</S.Quote>
