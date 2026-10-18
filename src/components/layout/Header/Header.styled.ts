@@ -7,7 +7,7 @@ export const Banner = styled.header`
   overflow: hidden;
 `
 
-export const BannerImage = styled(ResponsiveImage)`
+export const BannerImage = styled(ResponsiveImage)<{ $focus?: string }>`
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -16,6 +16,7 @@ export const BannerImage = styled(ResponsiveImage)`
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: ${({ $focus }) => $focus ?? 'center'};
   }
 `
 

@@ -1,4 +1,5 @@
 import styled from 'styled-components'
+import { GalleryHeading } from '../../components/GalleryHeading.styled'
 import { ResponsiveImage } from '../../components/ResponsiveImage'
 
 // Side padding and gutter are in vw so the whole grid scales down proportionally at every width.
@@ -9,14 +10,8 @@ export const Section = styled.section`
   padding: clamp(3.5rem, 7vw, 6.5rem) 2.75vw 2.25rem;
 `
 
-export const Heading = styled.h2`
-  margin: 0 0 clamp(3rem, 7vw, 6.25rem);
-  text-align: center;
-  font-family: ${({ theme }) => theme.fonts.script};
-  font-weight: 400;
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  line-height: 1.2;
-  color: ${({ theme }) => theme.colors.denim};
+export const Heading = styled(GalleryHeading)`
+  margin-bottom: clamp(3rem, 7vw, 6.25rem);
 `
 
 export const Blocks = styled.div`

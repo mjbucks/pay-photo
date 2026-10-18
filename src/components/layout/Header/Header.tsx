@@ -7,18 +7,19 @@ import * as S from './Header.styled'
 interface HeaderProps {
   picture: Picture
   alt: string
+  focus?: string
   heading: string
   eyebrow?: ReactNode
   eyebrowStyle?: 'italic' | 'normal'
 }
 
 /** Full-bleed page banner: arched brand mark, explore toggle, and a centered heading over a per-page photo. */
-export function Header({ picture, alt, heading, eyebrow, eyebrowStyle = 'italic' }: HeaderProps) {
+export function Header({ picture, alt, focus, heading, eyebrow, eyebrowStyle = 'italic' }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <S.Banner>
-      <S.BannerImage picture={picture} alt={alt} loading="eager" sizes="100vw" />
+      <S.BannerImage picture={picture} alt={alt} $focus={focus} loading="eager" sizes="100vw" />
       <S.BrandWrap>
         <BrandMark />
       </S.BrandWrap>

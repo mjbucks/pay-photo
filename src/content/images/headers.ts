@@ -2,6 +2,7 @@ import homeHeader from '../../assets/headers/home.jpg?w=640;1200;1920;2560&forma
 import aboutHeader from '../../assets/headers/about.jpg?w=640;1200;1920;2560&format=avif;webp;jpg&as=picture'
 import contactHeader from '../../assets/headers/contact.jpg?w=640;1200;1920;2560&format=avif;webp;jpg&as=picture'
 import weddingsHeader from '../../assets/headers/weddings.jpg?w=640;1200;1920;2560&format=avif;webp;jpg&as=picture'
+import couplesHeader from '../../assets/headers/couples.jpg?w=640;1200;1920;2560&format=avif;webp;jpg&as=picture'
 import type { ManifestImage } from '../../types/image'
 
 // One entry per page's header background. Swap a photo by replacing its file at the path below.
@@ -18,5 +19,10 @@ export const headerImages = {
   weddings: {
     picture: weddingsHeader,
     alt: 'Motion-blurred wedding guests dancing around the bride in a flowing white dress on the reception floor',
+  } satisfies ManifestImage,
+  couples: {
+    picture: couplesHeader,
+    alt: 'Couple holding hands and spinning across a grassy lakeside lawn at golden hour',
+    focus: '50% 95%',
   } satisfies ManifestImage,
 }
