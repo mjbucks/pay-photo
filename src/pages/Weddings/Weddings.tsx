@@ -1,8 +1,14 @@
 import { Header } from '../../components/layout/Header/Header'
+import { PricingSection } from '../../components/PricingSection/PricingSection'
 import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection'
 import { headerImages } from '../../content/images/headers'
 import { GallerySection } from './GallerySection'
-import { PricingSection } from './PricingSection'
+
+const collections = [
+  { name: 'the essentials', details: 'up to 4 hours - $2,200' },
+  { name: 'the classic', details: 'up to 8 hours - $3,000' },
+  { name: 'the forever', details: 'up to 10 hours - $3,800' },
+]
 
 export function Weddings() {
   return (
@@ -15,7 +21,12 @@ export function Weddings() {
         eyebrowStyle="normal"
       />
       <GallerySection />
-      <PricingSection />
+      <PricingSection
+        heading="Wedding Collections"
+        collections={collections}
+        note="Full collections + all the little details are shared in my investment guide once you inquire!"
+        noteMaxWidth="29rem"
+      />
       <TestimonialsSection priorityCategory="wedding" />
     </>
   )

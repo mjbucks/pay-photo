@@ -1,7 +1,13 @@
 import { Header } from '../../components/layout/Header/Header'
+import { PricingSection } from '../../components/PricingSection/PricingSection'
 import { TestimonialsSection } from '../../components/TestimonialsSection/TestimonialsSection'
 import { headerImages } from '../../content/images/headers'
 import { GallerySection } from './GallerySection'
+
+const collections = [
+  { name: 'the sweetheart', details: '45 MINUTES — $275' },
+  { name: 'the love birds', details: '90 MINUTES — $425' },
+]
 
 export function Couples() {
   return (
@@ -15,6 +21,17 @@ export function Couples() {
         eyebrowStyle="normal"
       />
       <GallerySection />
+      <PricingSection
+        heading="Couple Collections"
+        collections={collections}
+        note={
+          <>
+            Full collections + all the little details are shared in my investment guide once you inquire!
+            <br />
+            Looking for something different? I’m happy to create something around you.
+          </>
+        }
+      />
       <TestimonialsSection priorityCategory="couple" />
     </>
   )

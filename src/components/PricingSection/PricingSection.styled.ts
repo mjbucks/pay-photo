@@ -1,5 +1,5 @@
 import styled from 'styled-components'
-import { ArrowLink } from '../../components/ArrowLink'
+import { ArrowLink } from '../ArrowLink'
 
 export const Section = styled.section`
   background: ${({ theme }) => theme.colors.ivory};
@@ -40,8 +40,8 @@ export const Details = styled.p`
   line-height: 1.5;
 `
 
-export const Note = styled.p`
-  max-width: 29rem;
+export const Note = styled.p<{ $maxWidth?: string }>`
+  max-width: ${({ $maxWidth }) => $maxWidth ?? 'none'};
   margin: 1.75rem auto;
   font-size: clamp(1rem, 1.3vw, 1.0625rem);
   font-weight: 500;
