@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { ArrowRightIcon } from '../../components/icons/ArrowRightIcon'
 import { inquiryImages } from '../../content/images/contact'
 import * as S from './InquirySection.styled'
@@ -43,10 +43,36 @@ function TextAreaField({ id, label, placeholder, required, rows = 2 }: TextAreaF
   )
 }
 
+type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
+
+const statusMessages: Record<SubmitStatus, string> = {
+  idle: '',
+  sending: '',
+  success: 'Thank you! Your message is on its way — check your inbox for a confirmation.',
+  error: 'Something went wrong sending your message. Please try again.',
+}
+
 /** The inquiry form section on the Contact page: a dark form panel flanked by scattered client photos. */
 export function InquirySection() {
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<SubmitStatus>('idle')
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
+    setStatus('sending')
+
+    const response = await fetch(import.meta.env.VITE_CONTACT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    }).catch(() => null)
+
+    if (response?.ok) {
+      form.reset()
+      setStatus('success')
+    } else {
+      setStatus('error')
+    }
   }
 
   return (
@@ -130,10 +156,13 @@ export function InquirySection() {
               required
             />
 
+            <S.Honeypot type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+
             <S.Actions>
-              <S.SubmitButton type="submit">
+              <S.SubmitButton type="submit" disabled={status === 'sending'}>
                 Send it my way <ArrowRightIcon />
               </S.SubmitButton>
+              <S.Status role="status">{statusMessages[status]}</S.Status>
             </S.Actions>
 
             <S.Note>BIG thank you in advance! I try to respond within 2-business days</S.Note>

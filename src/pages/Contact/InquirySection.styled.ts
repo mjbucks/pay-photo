@@ -226,9 +226,15 @@ export const TextArea = styled.textarea`
   min-height: clamp(3.75rem, 8vw, 5rem);
 `
 
+export const Honeypot = styled.input`
+  position: absolute;
+  left: -9999px;
+`
+
 export const Actions = styled.div`
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   margin-top: 0.5rem;
 `
 
@@ -248,6 +254,10 @@ export const SubmitButton = styled.button`
   color: ${({ theme }) => theme.colors.ivory};
   cursor: pointer;
 
+  &:disabled {
+    cursor: progress;
+  }
+
   svg {
     width: 1.2rem;
     height: auto;
@@ -261,4 +271,12 @@ export const Note = styled.p`
   font-style: italic;
   font-size: 0.75rem;
   color: ${({ theme }) => theme.colors.ivoryMuted};
+`
+
+export const Status = styled(Note)`
+  margin-top: 0.75rem;
+
+  &:empty {
+    margin: 0;
+  }
 `

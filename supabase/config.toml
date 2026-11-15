@@ -1,0 +1,4 @@
+project_id = "pay-photo"
+
+[functions.contact]
+verify_jwt = false
