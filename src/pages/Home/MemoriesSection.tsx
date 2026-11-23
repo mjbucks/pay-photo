@@ -24,7 +24,7 @@ export function MemoriesSection() {
       <S.BottomRightPhoto
         picture={memoriesImages.allie.picture}
         alt={memoriesImages.allie.alt}
-        sizes="(min-width: 768px) 30vw, 70vw"
+        sizes="(min-width: 768px) 30vw, 45vw"
       />
       <S.Center>
         <S.Heading>let&rsquo;s make some memories</S.Heading>

@@ -60,18 +60,19 @@ export const Cards = styled.div`
 `
 
 export const Card = styled.div`
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 40rem;
   height: clamp(22rem, 48vw, 30rem);
-  overflow: hidden;
   background: ${({ theme }) => theme.colors.ivory};
   color: ${({ theme }) => theme.colors.espresso};
   border-radius: 0.25rem;
-  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 3vw, 2rem);
 `
 
 export const Category = styled.p`
-  margin: 0 0 clamp(1.25rem, 4vw, 2rem);
+  margin: 0 0 clamp(0.75rem, 2.5vw, 1.25rem);
   text-align: center;
   font-family: ${({ theme }) => theme.fonts.script};
   font-weight: 400;
@@ -79,8 +80,13 @@ export const Category = styled.p`
 `
 
 // Font size is set per-quote (see quoteFontSize in TestimonialsSection.tsx) so every card can
-// share the same fixed height: long reviews shrink to fit it, short ones grow to fill it.
+// share the same fixed height: long reviews shrink to fit it, short ones grow to fill it. A review
+// still too long at the minimum size (always the case on narrow screens) scrolls inside its card.
 export const Quote = styled.p<{ $fontSize: string }>`
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
   margin: 0;
   text-align: left;
   font-family: ${({ theme }) => theme.fonts.script};

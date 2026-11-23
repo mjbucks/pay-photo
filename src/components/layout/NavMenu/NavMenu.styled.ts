@@ -1,4 +1,19 @@
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
+
+// Shared by the menu (☰) and close (×) icons so both are always the same size: large on mobile,
+// where "Explore" is hidden and the icon is the whole button, and text-sized from tablet up.
+export const toggleIcon = css`
+  svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+
+    @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+`
 
 export const List = styled.ul`
   position: absolute;
@@ -31,6 +46,6 @@ export const Item = styled.li`
 `
 
 export const CloseButton = styled.button`
-  font-size: 1.6rem;
-  line-height: 1;
+  padding: 0;
+  ${toggleIcon}
 `

@@ -5,8 +5,8 @@ import { headerImages } from '../../content/images/headers'
 import { GallerySection } from './GallerySection'
 
 const collections = [
-  { name: 'the sweetheart', details: '45 MINUTES — $275' },
-  { name: 'the love birds', details: '90 MINUTES — $425' },
+  { name: 'the sweetheart', details: '45 MINUTES — $300' },
+  { name: 'the love birds', details: '90 MINUTES — $400' },
 ]
 
 export function Couples() {

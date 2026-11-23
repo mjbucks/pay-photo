@@ -14,6 +14,8 @@ interface PhotoGridProps {
   layout: PhotoGridBlock[]
   /** In display order; `null` leaves that tile's cell empty. */
   images: (ManifestImage | null)[]
+  /** Caps each band's height on wide screens; the tiles still span the full width and crop to fill. */
+  maxBlockHeight?: string
 }
 
 // Share of the grid's width an area spans, for the image's `sizes` hint.
@@ -25,7 +27,7 @@ function areaWidthFraction(block: PhotoGridBlock, area: string): number {
 }
 
 /** Bands of mixed-width photo tiles on an even gutter, filled from `images` in order. */
-export function PhotoGrid({ layout, images }: PhotoGridProps) {
+export function PhotoGrid({ layout, images, maxBlockHeight }: PhotoGridProps) {
   const blocks = layout.map((block, blockIndex) => {
     const areaNames = [...new Set(block.areas.join(' ').split(' '))]
     const start = layout
@@ -50,6 +52,7 @@ export function PhotoGrid({ layout, images }: PhotoGridProps) {
           $areas={block.areas.map((row) => `"${row}"`).join(' ')}
           $rows={block.areas.length}
           $aspectRatio={block.aspectRatio}
+          $maxHeight={maxBlockHeight}
         >
           {tiles.map(
             ({ area, image, sizes }) =>

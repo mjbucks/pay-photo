@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { BrandMark } from '../../BrandMark'
+import { MenuIcon } from '../../icons/MenuIcon'
 import type { Picture } from '../../../types/image'
 import { NavMenu } from '../NavMenu/NavMenu'
 import * as S from './Header.styled'
@@ -28,8 +29,9 @@ export function Header({ picture, alt, focus, heading, eyebrow, eyebrowStyle = '
           {menuOpen ? (
             <NavMenu onClose={() => setMenuOpen(false)} />
           ) : (
-            <S.ExploreButton type="button" onClick={() => setMenuOpen(true)}>
-              <span aria-hidden="true">☰</span> Explore
+            <S.ExploreButton type="button" onClick={() => setMenuOpen(true)} aria-label="Open menu">
+              <MenuIcon />
+              <S.ExploreLabel>Explore</S.ExploreLabel>
             </S.ExploreButton>
           )}
         </S.MenuAnchor>

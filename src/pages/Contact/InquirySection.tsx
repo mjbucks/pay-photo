@@ -108,7 +108,7 @@ export function InquirySection() {
               <TextField
                 id="phone"
                 label="Phone Number"
-                placeholder="Please enter your full name and any others"
+                placeholder="(xxx) xxx-xxxx"
                 type="tel"
                 required
               />

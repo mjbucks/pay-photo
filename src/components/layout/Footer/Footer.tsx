@@ -30,6 +30,7 @@ export function Footer() {
 
         <S.Brand>
           <S.Seal src={waxSeal} alt="Payphotographs wax seal" />
+          <S.Established>Est. 2023</S.Established>
           <S.SocialRow>
             <S.SocialLink href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
               <InstagramIcon />
@@ -38,7 +39,6 @@ export function Footer() {
               <PinterestIcon />
             </S.SocialLink>
           </S.SocialRow>
-          <S.Established>Est. 2023</S.Established>
         </S.Brand>
 
         <S.NavColumn $align="end">

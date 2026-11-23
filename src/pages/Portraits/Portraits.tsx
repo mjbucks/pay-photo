@@ -5,8 +5,8 @@ import { headerImages } from '../../content/images/headers'
 import { GallerySection } from './GallerySection'
 
 const collections = [
-  { name: 'high school seniors', details: '1-hour - $425+' },
-  { name: 'college grads', details: '30-minute - $175+' },
+  { name: 'high school seniors', details: '1-hour - $450+' },
+  { name: 'college grads', details: '30-minute - $225+' },
   { name: 'other', details: 'Custom collections are available depending on your vision!' },
 ]
 

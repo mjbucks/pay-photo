@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { primaryNav, galleryNav } from '../../../content/nav'
+import { CloseIcon } from '../../icons/CloseIcon'
 import * as S from './NavMenu.styled'
 
 interface NavMenuProps {
@@ -16,7 +17,7 @@ export function NavMenu({ onClose }: NavMenuProps) {
         <S.Item key={item.path}>
           {index === 0 && (
             <S.CloseButton type="button" onClick={onClose} aria-label="Close menu">
-              ×
+              <CloseIcon />
             </S.CloseButton>
           )}
           <Link to={item.path} onClick={onClose}>

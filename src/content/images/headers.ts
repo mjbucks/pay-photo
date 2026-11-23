@@ -19,7 +19,8 @@ export const headerImages = {
   } satisfies ManifestImage,
   weddings: {
     picture: weddingsHeader,
-    alt: 'Motion-blurred wedding guests dancing around the bride in a flowing white dress on the reception floor',
+    alt: 'Bride and groom running hand in hand up a grassy hill beside tall evergreens',
+    focus: '65% 50%',
   } satisfies ManifestImage,
   couples: {
     picture: couplesHeader,

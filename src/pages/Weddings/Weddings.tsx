@@ -16,6 +16,7 @@ export function Weddings() {
       <Header
         picture={headerImages.weddings.picture}
         alt={headerImages.weddings.alt}
+        focus={headerImages.weddings.focus}
         heading="weddings"
         eyebrow={<a href="#pricing">View Pricing at the bottom</a>}
         eyebrowStyle="normal"

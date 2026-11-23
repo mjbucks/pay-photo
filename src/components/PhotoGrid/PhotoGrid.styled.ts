@@ -10,13 +10,20 @@ export const Blocks = styled.div`
   gap: ${GUTTER};
 `
 
-export const Block = styled.div<{ $columns: string; $areas: string; $rows: number; $aspectRatio: number }>`
+export const Block = styled.div<{
+  $columns: string
+  $areas: string
+  $rows: number
+  $aspectRatio: number
+  $maxHeight?: string
+}>`
   display: grid;
   grid-template-columns: ${({ $columns }) => $columns};
   grid-template-rows: repeat(${({ $rows }) => $rows}, 1fr);
   grid-template-areas: ${({ $areas }) => $areas};
   gap: ${GUTTER};
   aspect-ratio: ${({ $aspectRatio }) => $aspectRatio};
+  max-height: ${({ $maxHeight }) => $maxHeight ?? 'none'};
 `
 
 export const Photo = styled(ResponsiveImage)<{ $area: string; $focus?: string }>`

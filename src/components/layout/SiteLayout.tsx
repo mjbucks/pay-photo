@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from './Footer/Footer'
+import { ScrollToTop } from './ScrollToTop/ScrollToTop'
 
 // Footer is identical on every route; each page renders its own Header with page-specific content.
 export function SiteLayout() {
@@ -15,6 +16,7 @@ export function SiteLayout() {
     <>
       <Outlet />
       <Footer />
+      <ScrollToTop />
     </>
   )
 }

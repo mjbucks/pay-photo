@@ -32,8 +32,8 @@ export const Content = styled.div`
   grid-template-columns: 1fr;
   grid-template-areas: 'brand' 'navLeft' 'navRight';
   justify-items: center;
-  gap: 2.5rem;
-  padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.5rem, 5vw, 4rem);
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 3vw, 2rem) clamp(1.5rem, 5vw, 4rem);
 
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: 1fr auto 1fr;
@@ -83,15 +83,15 @@ export const Brand = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 `
 
 // The global img{max-width:100%} rule collapses against this grid column's auto (shrink-to-fit)
 // width, capping the seal's width while its explicit height kept growing — max-width: none here
 // overrides that so both dimensions actually apply.
 export const Seal = styled.img`
-  width: clamp(180px, 20vw, 240px);
-  height: clamp(180px, 20vw, 240px);
+  width: clamp(120px, 12vw, 160px);
+  height: clamp(120px, 12vw, 160px);
   max-width: none;
   aspect-ratio: 1;
   object-fit: contain;
@@ -117,8 +117,14 @@ export const SocialLink = styled.a`
   }
 `
 
+// Sits between the seal and the social icons on mobile; from tablet up it moves below the icons.
 export const Established = styled.p`
   margin: 0;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    order: 1;
+  }
+
   font-size: 0.875rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;

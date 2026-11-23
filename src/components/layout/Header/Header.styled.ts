@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { ResponsiveImage } from '../../ResponsiveImage'
+import { toggleIcon } from '../NavMenu/NavMenu.styled'
 
 export const Banner = styled.header`
   position: relative;
@@ -46,9 +47,19 @@ export const ExploreButton = styled.button`
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0;
   font-size: 1rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
+  ${toggleIcon}
+`
+
+export const ExploreLabel = styled.span`
+  display: none;
+
+  @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    display: inline;
+  }
 `
 
 export const Heading = styled.h1`

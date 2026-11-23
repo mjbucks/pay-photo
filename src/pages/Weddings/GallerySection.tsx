@@ -21,7 +21,7 @@ export function GallerySection() {
   return (
     <S.Section>
       <S.Heading>let’s get you married</S.Heading>
-      <PhotoGrid layout={layout} images={weddingGalleryImages} />
+      <PhotoGrid layout={layout} images={weddingGalleryImages} maxBlockHeight="600px" />
     </S.Section>
   )
 }
