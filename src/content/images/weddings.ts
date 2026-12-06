@@ -1,3 +1,8 @@
+import goldRings from '../../assets/weddings/gold-rings.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import noseToNose from '../../assets/weddings/nose-to-nose.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import receptionOnlookers from '../../assets/weddings/reception-onlookers.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import danceCircle from '../../assets/weddings/dance-circle.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import hilltopEmbrace from '../../assets/weddings/hilltop-embrace.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import veilKiss from '../../assets/weddings/veil-kiss.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import firstDanceFilming from '../../assets/weddings/first-dance-filming.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import stringLights from '../../assets/weddings/string-lights.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
@@ -17,19 +22,30 @@ import mirrorBraids from '../../assets/weddings/mirror-braids.jpg?w=400;800;1200
 import gazebo from '../../assets/weddings/gazebo.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import guests from '../../assets/weddings/guests.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import vineyardTrain from '../../assets/weddings/vineyard-train.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
-import torchlitDance from '../../assets/weddings/torchlit-dance.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import ceremonyWindow from '../../assets/weddings/ceremony-window.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import ceremonyChairs from '../../assets/weddings/ceremony-chairs.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import aisleDip from '../../assets/weddings/aisle-dip.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import evergreenEmbrace from '../../assets/weddings/evergreen-embrace.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import mirrorEarrings from '../../assets/weddings/mirror-earrings.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import weddingBand from '../../assets/weddings/wedding-band.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import receptionKiss from '../../assets/weddings/reception-kiss.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
+import hillsideWalk from '../../assets/weddings/hillside-walk.jpg?w=400;800;1200;1600&format=avif;webp;jpg&as=picture'
 import type { ManifestImage } from '../../types/image'
 
-// The "let's get you married" photo grid, in display order. `null` marks a slot whose photo
-// hasn't been added to the source folder yet; its grid cell stays empty until it is.
-export const weddingGalleryImages: (ManifestImage | null)[] = [
-  null, // gold wedding rings resting on a flower petal
-  null, // couple touching noses, bride holding a bouquet, dark background
-  null, // B&W couple cutting the cake outside a barn
-  null, // B&W couple holding hands in a circle of dancing guests
-  null, // couple embracing in a wide green field
+// The "let's get you married" photo grid, in display order.
+export const weddingGalleryImages: ManifestImage[] = [
+  { picture: goldRings, alt: 'Gold wedding bands and engagement ring resting on a pale flower petal' },
+  {
+    picture: noseToNose,
+    alt: 'Couple nose to nose in front of dark evergreens, the bride holding a pink and white bouquet',
+    focus: '50% 35%',
+  },
+  {
+    picture: receptionOnlookers,
+    alt: 'Black and white of older guests watching from their chairs as the reception dance floor fills',
+  },
+  { picture: danceCircle, alt: 'Black and white of the couple holding hands and dancing in a circle of cheering guests' },
+  { picture: hilltopEmbrace, alt: 'Couple embracing on a grassy hilltop beside a vineyard under an overcast sky' },
   { picture: veilKiss, alt: 'Couple kissing beneath a sheer veil, the groom in a white suit', focus: '50% 30%' },
   {
     picture: firstDanceFilming,
@@ -57,16 +73,23 @@ export const weddingGalleryImages: (ManifestImage | null)[] = [
   { picture: gazebo, alt: 'Couple sharing a first kiss under a white gazebo during the ceremony' },
   { picture: guests, alt: 'Black and white of guests turning in their seats at the reception' },
   { picture: vineyardTrain, alt: 'Bride with a long train walking through a vineyard', focus: '50% 65%' },
-  { picture: torchlitDance, alt: 'Couple slow dancing between tiki torches under string lights in the pines' },
+  {
+    picture: ceremonyWindow,
+    alt: 'Couple exchanging vows under a floral arch, seen from above through a window frame',
+    focus: '50% 60%',
+  },
   {
     picture: ceremonyChairs,
     alt: 'Black and white of the couple embracing in the aisle between rows of chairs',
     focus: '50% 70%',
   },
   { picture: aisleDip, alt: 'Groom dipping the bride in the aisle as guests cheer' },
-  null, // couple embracing in front of dark evergreens
-  null, // B&W bride doing her makeup in a vanity mirror
-  null, // close-up of a hand with a wedding band against a white dress
-  null, // B&W couple dancing at the reception
-  null, // couple walking hand in hand across a hilltop field
+  { picture: evergreenEmbrace, alt: 'Couple embracing and smiling in front of tall, dark evergreens' },
+  { picture: mirrorEarrings, alt: 'Black and white of the bride putting on an earring, reflected in a vanity mirror' },
+  {
+    picture: weddingBand,
+    alt: "Bride's hand with her engagement ring on the groom's shoulder as his ringed hand rests on her white dress",
+  },
+  { picture: receptionKiss, alt: 'Black and white of the couple kissing as they slow dance among reception guests' },
+  { picture: hillsideWalk, alt: 'Couple walking hand in hand up a steep grassy hill, the bride lifting her dress' },
 ]

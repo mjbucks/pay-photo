@@ -12,8 +12,8 @@ export interface PhotoGridBlock {
 
 interface PhotoGridProps {
   layout: PhotoGridBlock[]
-  /** In display order; `null` leaves that tile's cell empty. */
-  images: (ManifestImage | null)[]
+  /** In display order, one per tile. */
+  images: ManifestImage[]
   /** Caps each band's height on wide screens; the tiles still span the full width and crop to fill. */
   maxBlockHeight?: string
 }
@@ -54,19 +54,16 @@ export function PhotoGrid({ layout, images, maxBlockHeight }: PhotoGridProps) {
           $aspectRatio={block.aspectRatio}
           $maxHeight={maxBlockHeight}
         >
-          {tiles.map(
-            ({ area, image, sizes }) =>
-              image && (
-                <S.Photo
-                  key={area}
-                  picture={image.picture}
-                  alt={image.alt}
-                  sizes={sizes}
-                  $area={area}
-                  $focus={image.focus}
-                />
-              ),
-          )}
+          {tiles.map(({ area, image, sizes }) => (
+            <S.Photo
+              key={area}
+              picture={image.picture}
+              alt={image.alt}
+              sizes={sizes}
+              $area={area}
+              $focus={image.focus}
+            />
+          ))}
         </S.Block>
       ))}
     </S.Blocks>
