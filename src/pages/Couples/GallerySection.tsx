@@ -2,25 +2,25 @@ import { coupleGalleryImages } from '../../content/images/couples'
 import * as S from './GallerySection.styled'
 
 const galleries = [
-  { couple: 'Claire & Trafton', month: 'august', href: 'https://adobe.ly/4xnC4Kq' },
-  { couple: 'Meg & Will', month: 'december', href: 'https://adobe.ly/4xBTMtY' },
-  { couple: 'Lily & Manny', month: 'march', href: 'https://adobe.ly/4ysGKih' },
-  { couple: 'Bella & Joey', month: 'february', href: 'https://adobe.ly/3UMzSO8' },
-  { couple: 'Carly & Parker', month: 'august', href: 'https://adobe.ly/46MfhMF' },
-  { couple: 'Mo & Walker', month: 'august', href: 'https://adobe.ly/4xaogSN' },
-  { couple: 'Allie & Elias', month: 'july', href: 'https://adobe.ly/46ifAi7' },
-  { couple: 'Lexi & Buddy', month: 'april', href: 'https://adobe.ly/4qHbIQW' },
-  { couple: 'Emily & Zach', month: 'july', href: 'https://adobe.ly/4xhNDSD' },
-  { couple: 'Morgan & Cooper', month: 'april', href: 'https://adobe.ly/4ygT5WV' },
+  { couple: 'Claire & Trafton', month: 'august' },
+  { couple: 'Meg & Will', month: 'december' },
+  { couple: 'Lily & Manny', month: 'march' },
+  { couple: 'Bella & Joey', month: 'february' },
+  { couple: 'Carly & Parker', month: 'august' },
+  { couple: 'Mo & Walker', month: 'august' },
+  { couple: 'Allie & Elias', month: 'july' },
+  { couple: 'Lexi & Buddy', month: 'april' },
+  { couple: 'Emily & Zach', month: 'july' },
+  { couple: 'Morgan & Cooper', month: 'april' },
 ]
 
-/** "you got all my love": tilted polaroids of past couples sessions, each name linking to that couple's full gallery. */
+/** "you got all my love": tilted polaroids of past couples sessions, captioned with the couple and month. */
 export function GallerySection() {
   return (
     <S.Section>
       <S.Heading>you got all my love</S.Heading>
       <S.Grid>
-        {galleries.map(({ couple, month, href }, index) => {
+        {galleries.map(({ couple, month }, index) => {
           const image = coupleGalleryImages[index]
           return (
             <S.Item key={couple}>
@@ -35,9 +35,7 @@ export function GallerySection() {
                     />
                   )}
                 </S.PhotoSlot>
-                <S.Name href={href} target="_blank" rel="noreferrer">
-                  {couple}
-                </S.Name>
+                <S.Name>{couple}</S.Name>
                 <S.Month>{month}</S.Month>
               </S.Polaroid>
             </S.Item>

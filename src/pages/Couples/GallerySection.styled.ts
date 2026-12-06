@@ -64,8 +64,7 @@ export const Photo = styled(ResponsiveImage)<{ $focus?: string }>`
   }
 `
 
-export const Name = styled.a`
-  display: block;
+export const Name = styled.p`
   width: fit-content;
   margin: 5cqw auto 0;
   font-family: ${({ theme }) => theme.fonts.script};
