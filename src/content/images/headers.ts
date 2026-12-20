@@ -19,13 +19,13 @@ export const headerImages = {
   } satisfies ManifestImage,
   weddings: {
     picture: weddingsHeader,
-    alt: 'Bride and groom walking arm in arm along a garden path toward a stand of tall trees',
-    focus: '50% 60%',
+    alt: 'Couple kissing behind a white lace parasol at golden hour, sun flaring through the trees beyond a wooden fence',
+    focus: '47% 50%',
   } satisfies ManifestImage,
   couples: {
     picture: couplesHeader,
-    alt: 'Couple holding hands and spinning across a grassy lakeside lawn at golden hour',
-    focus: '50% 95%',
+    alt: 'Couple holding hands at the tall green doors of a cream stone building with green balconies and lanterns',
+    focus: '50% 100%',
   } satisfies ManifestImage,
   portraits: {
     picture: portraitsHeader,

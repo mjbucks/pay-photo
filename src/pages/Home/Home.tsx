@@ -12,7 +12,7 @@ export function Home() {
       <Header
         picture={headerImages.home.picture}
         alt={headerImages.home.alt}
-        heading="documenting the good stuff"
+        heading="capturing all love & milestones"
         eyebrow="Austin, TX + wherever you take me"
       />
       <MomentsSection />

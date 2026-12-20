@@ -1,6 +1,6 @@
 import { PhotoGrid, type PhotoGridBlock } from '../../components/PhotoGrid/PhotoGrid'
 import { weddingGalleryImages } from '../../content/images/weddings'
-import * as S from './GallerySection.styled'
+import * as S from '../../components/GallerySection.styled'
 
 // Each block is one band of the mockup grid, top to bottom, measured on a 751-wide content area.
 // Heights are ~15% shorter than the mockup, per review.

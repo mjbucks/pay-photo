@@ -1,47 +1,26 @@
+import { PhotoGrid, type PhotoGridBlock } from '../../components/PhotoGrid/PhotoGrid'
 import { coupleGalleryImages } from '../../content/images/couples'
-import * as S from './GallerySection.styled'
+import * as S from '../../components/GallerySection.styled'
 
-const galleries = [
-  { couple: 'Claire & Trafton', month: 'august' },
-  { couple: 'Meg & Will', month: 'december' },
-  { couple: 'Lily & Manny', month: 'march' },
-  { couple: 'Bella & Joey', month: 'february' },
-  { couple: 'Carly & Parker', month: 'august' },
-  { couple: 'Mo & Walker', month: 'august' },
-  { couple: 'Allie & Elias', month: 'july' },
-  { couple: 'Lexi & Buddy', month: 'april' },
-  { couple: 'Emily & Zach', month: 'july' },
-  { couple: 'Morgan & Cooper', month: 'april' },
+const threeAcross: PhotoGridBlock = { columns: [1, 1, 1], areas: ['a b c'], aspectRatio: 385 / 164 }
+
+// Each block is one band of the mockup grid, top to bottom, measured on a 385-wide content area.
+const layout: PhotoGridBlock[] = [
+  threeAcross,
+  { columns: [1, 2], areas: ['a b'], aspectRatio: 385 / 164 },
+  { columns: [2, 1], areas: ['a b'], aspectRatio: 385 / 164 },
+  threeAcross,
+  { columns: [1, 1], areas: ['a b'], aspectRatio: 385 / 114 },
+  threeAcross,
+  { columns: [240, 142], areas: ['a b', 'a c'], aspectRatio: 385 / 162 },
 ]
 
-/** "you got all my love": tilted polaroids of past couples sessions, captioned with the couple and month. */
+/** "you got all my love": the couples photo grid, bands of mixed-width tiles on an even gutter. */
 export function GallerySection() {
   return (
     <S.Section>
       <S.Heading>you got all my love</S.Heading>
-      <S.Grid>
-        {galleries.map(({ couple, month }, index) => {
-          const image = coupleGalleryImages[index]
-          return (
-            <S.Item key={couple}>
-              <S.Polaroid>
-                <S.PhotoSlot>
-                  {image && (
-                    <S.Photo
-                      picture={image.picture}
-                      alt={image.alt}
-                      sizes="(min-width: 480px) 32vw, 73vw"
-                      $focus={image.focus}
-                    />
-                  )}
-                </S.PhotoSlot>
-                <S.Name>{couple}</S.Name>
-                <S.Month>{month}</S.Month>
-              </S.Polaroid>
-            </S.Item>
-          )
-        })}
-      </S.Grid>
+      <PhotoGrid layout={layout} images={coupleGalleryImages} maxBlockHeight="600px" />
     </S.Section>
   )
 }

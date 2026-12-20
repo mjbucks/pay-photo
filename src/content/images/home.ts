@@ -22,7 +22,10 @@ export const momentsImages = {
 export const collectionsImages = {
   weddings: { picture: weddings, alt: 'Newlyweds cheering as they walk down the aisle' } satisfies ManifestImage,
   portraits: { picture: portraits, alt: 'Portrait of a woman leaning on a wooden fence at golden hour' } satisfies ManifestImage,
-  couples: { picture: couples, alt: 'Couple walking hand in hand down a wooded road' } satisfies ManifestImage,
+  couples: {
+    picture: couples,
+    alt: 'Couple standing arm in arm on a hedge-lined garden path, smiling at each other in front of a stone fountain',
+  } satisfies ManifestImage,
 }
 
 // The four scattered photos framing the "let's make some memories" closing section.

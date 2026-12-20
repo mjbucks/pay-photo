@@ -9,8 +9,8 @@ import austin from '../../assets/about/austin.jpg?w=300;600;900&format=avif;webp
 import graduation from '../../assets/about/graduation.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
 import boat from '../../assets/about/boat.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
 import hawaii from '../../assets/about/hawaii.jpg?w=400;800;1200&format=avif;webp;jpg&as=picture'
-import selfie from '../../assets/about/selfie.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
-import gameday from '../../assets/about/gameday.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
+import bridget from '../../assets/about/bridget.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
+import brynn from '../../assets/about/brynn.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
 import sign from '../../assets/about/sign.jpg?w=300;600;900&format=avif;webp;jpg&as=picture'
 import type { ManifestImage } from '../../types/image'
 
@@ -38,7 +38,10 @@ export const snapshotImages = {
   } satisfies ManifestImage,
   boat: { picture: boat, alt: 'Payton and a friend taking a selfie at a boat dock' } satisfies ManifestImage,
   hawaii: { picture: hawaii, alt: 'Engaged couple holding hands on a road in Hawaii' } satisfies ManifestImage,
-  selfie: { picture: selfie, alt: 'Blurry close-up selfie of Payton and a friend smiling' } satisfies ManifestImage,
-  gameday: { picture: gameday, alt: 'Payton and friends at an Iowa State game day' } satisfies ManifestImage,
+  bridget: {
+    picture: bridget,
+    alt: 'Payton taking a selfie with four friends in Iowa State gear in the stands at a Baylor football game',
+  } satisfies ManifestImage,
+  brynn: { picture: brynn, alt: 'Payton and two friends smiling together on a night out' } satisfies ManifestImage,
   sign: { picture: sign, alt: 'Payton and a friend in front of a hand-painted "Sunshine" sign' } satisfies ManifestImage,
 }

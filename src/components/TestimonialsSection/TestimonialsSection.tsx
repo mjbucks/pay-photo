@@ -3,17 +3,6 @@ import { ArrowRightIcon } from '../icons/ArrowRightIcon'
 import { testimonialPairs, type TestimonialCategory } from '../../content/testimonials'
 import * as S from './TestimonialsSection.styled'
 
-const MIN_QUOTE_FONT_REM = 0.9
-const MAX_QUOTE_FONT_REM = 1.7
-
-// Every card is the same fixed height, so a quote's font size is picked from its length: long
-// reviews shrink to fit that height, short ones grow to fill it rather than leaving it half-empty.
-function quoteFontSize(quote: string): string {
-  const fitRem = Math.sqrt(190000 / quote.length) / 16
-  const rem = Math.min(MAX_QUOTE_FONT_REM, Math.max(MIN_QUOTE_FONT_REM, fitRem))
-  return `${rem.toFixed(2)}rem`
-}
-
 function shuffled<T>(items: T[]): T[] {
   const result = [...items]
   for (let i = result.length - 1; i > 0; i--) {
@@ -24,7 +13,7 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 // Orders the review pairs for display: when a priority category is given (the page's own shoot
-// type), its pair goes first and the rest follow in random order; otherwise all pairs are shuffled.
+// type), its pairs go first and the rest follow in random order; otherwise all pairs are shuffled.
 function orderPairs(priorityCategory?: TestimonialCategory) {
   if (!priorityCategory) return shuffled(testimonialPairs)
 
@@ -69,10 +58,10 @@ export function TestimonialsSection({ priorityCategory }: TestimonialsSectionPro
         </S.NavButton>
 
         <S.Cards>
-          {pairs[pairIndex].map((testimonial, index) => (
-            <S.Card key={index}>
+          {pairs[pairIndex].map((testimonial) => (
+            <S.Card key={testimonial.quote}>
               <S.Category>{testimonial.category}</S.Category>
-              <S.Quote $fontSize={quoteFontSize(testimonial.quote)}>{testimonial.quote}</S.Quote>
+              <S.Quote>{testimonial.quote}</S.Quote>
             </S.Card>
           ))}
         </S.Cards>

@@ -69,7 +69,7 @@ export const PhotoRunning = styled(Photo)`
   }
 `
 
-export const PhotoShoes = styled(Photo)`
+export const PhotoGrass = styled(Photo)`
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     top: 7%;
     right: 0;
@@ -87,7 +87,7 @@ export const PhotoProposal = styled(Photo)`
   }
 `
 
-export const PhotoTraf = styled(Photo)`
+export const PhotoHeels = styled(Photo)`
   @media (min-width: ${({ theme }) => theme.breakpoints.tablet}) {
     top: 27%;
     left: 6%;

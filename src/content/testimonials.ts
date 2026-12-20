@@ -1,12 +1,13 @@
-export type TestimonialCategory = 'wedding' | 'couple' | 'senior'
+export type TestimonialCategory = 'wedding' | 'couple' | 'senior' | 'proposal' | 'college grad'
 
 export interface Testimonial {
   category: TestimonialCategory
   quote: string
 }
 
-// Pairs of client reviews for the "kind words" carousel shown at the bottom of every page — one
-// pair per shoot type, swiped between with the prev/next arrows.
+// Pairs of client reviews for the "kind words" carousel shown at the bottom of every page, swiped
+// between with the prev/next arrows. Both reviews in a pair share a shoot type; a type can have
+// more than one pair.
 export const testimonialPairs: [Testimonial, Testimonial][] = [
   [
     {
@@ -42,6 +43,42 @@ export const testimonialPairs: [Testimonial, Testimonial][] = [
       category: 'senior',
       quote:
         "I had the best time getting my senior pictures done with Payton! She made everything feel so easy and comfortable, and I never felt awkward even though I'm definitely not a model lol. She had so many cute ideas for poses and locations, and the pictures turned out SO good. I'm obsessed with how natural they look and I feel like she captured me perfectly. I would 100% recommend her to anyone!",
+    },
+  ],
+  [
+    {
+      category: 'proposal',
+      quote:
+        "Payton has been my photographer for big milestones. She photographed my partner and I's first couple photos, my college graduation, and recently our engagement! The photoshoots are a fun and memorable experience. After receiving the galleries, you can tell she takes the time to fully encapsulate the moment! I highly recommend Payton as a photographer and I look forward to having her capture more memories in the future!",
+    },
+    {
+      category: 'proposal',
+      quote:
+        "I can't even begin to explain how lucky I was that my Fiancé found/chose Payton for our engagement pics. She captured the most joyful moment of my life and didn't leave ANYTHING out. All the candids, hugs, kisses, laughs and cries. I literally received sneak peeks (there was like 40 sneak peeks lol) THE NEXT DAY! And then the rest of the album after the weekend. I absolutely would recommend her to anyone! It felt like she knew exactly what I would want without ever even spoken to me yet!! I was absolutely in love with our engagement photos and would do anything to look at them for the first time again!!",
+    },
+  ],
+  [
+    {
+      category: 'college grad',
+      quote:
+        'I am obsessed with the way the photos turned out!! I felt super comfortable with Payton as she would adjust my poses to make sure I looked the best version of myself possible. Her prices are very affordable considering the quality of the photos and how she edits them in different ways so you are sure to find one you love!',
+    },
+    {
+      category: 'college grad',
+      quote:
+        'I had such an amazing experience working with Payton. She made the whole shoot so much fun and I felt so comfortable, and I never felt awkward. I absolutely LOVED how my photos turned out and am so glad I chose her. I would 100% recommend her to anyone looking for a photographer.',
+    },
+  ],
+  [
+    {
+      category: 'couple',
+      quote:
+        'She captured the exact vibe we were going for! Was so helpful during the whole process and was so fast. I was so excited to see our whole gallery and she was just as excited for us.',
+    },
+    {
+      category: 'couple',
+      quote:
+        'Payton did our engagement pictures and we had absolutely the best time!! She was so sweet right off the bat and made us feel so comfortable. She responds so quickly and answers all the questions I have. We talked about a vision going in and she executed it perfectly. Our gallery was picture perfect and I was so excited to share with family and friends. I can not wait for her to do our wedding as well. I would highly reccomend Payton to anyone. You can tell she puts a lot of thought, time and energy into every gallery she delivers.',
     },
   ],
 ]

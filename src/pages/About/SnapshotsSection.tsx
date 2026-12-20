@@ -29,13 +29,12 @@ export function SnapshotsSection() {
           </S.Item>
           <S.Item>
             <S.Photo
-              picture={snapshotImages.selfie.picture}
-              alt={snapshotImages.selfie.alt}
+              picture={snapshotImages.bridget.picture}
+              alt={snapshotImages.bridget.alt}
               $aspect="4 / 3"
               $width="16rem"
               sizes="(min-width: 768px) 22vw, 70vw"
             />
-            <S.Caption>love is love</S.Caption>
           </S.Item>
         </S.Column>
 
@@ -66,8 +65,8 @@ export function SnapshotsSection() {
           </S.Item>
           <S.Item>
             <S.Photo
-              picture={snapshotImages.gameday.picture}
-              alt={snapshotImages.gameday.alt}
+              picture={snapshotImages.brynn.picture}
+              alt={snapshotImages.brynn.alt}
               $aspect="8 / 5"
               $width="20rem"
               sizes="(min-width: 768px) 28vw, 80vw"

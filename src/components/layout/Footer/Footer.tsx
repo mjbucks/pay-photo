@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import unscriptedBadge from '../../../assets/footer/unscripted-badge.png'
 import waxSeal from '../../../assets/footer/wax-seal.png'
 import { footerImages } from '../../../content/images/footer'
 import { primaryNav, galleryNav } from '../../../content/nav'
@@ -29,16 +30,25 @@ export function Footer() {
         </S.NavColumn>
 
         <S.Brand>
-          <S.Seal src={waxSeal} alt="Payphotographs wax seal" />
-          <S.Established>Est. 2023</S.Established>
-          <S.SocialRow>
-            <S.SocialLink href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
-              <InstagramIcon />
-            </S.SocialLink>
-            <S.SocialLink href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest">
-              <PinterestIcon />
-            </S.SocialLink>
-          </S.SocialRow>
+          <S.Seal src={waxSeal} alt="Payphotographs wax seal" width={300} height={312} loading="lazy" />
+          <S.Social>
+            <S.SocialRow>
+              <S.SocialLink href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram">
+                <InstagramIcon />
+              </S.SocialLink>
+              <S.SocialLink href="https://pinterest.com" target="_blank" rel="noreferrer" aria-label="Pinterest">
+                <PinterestIcon />
+              </S.SocialLink>
+            </S.SocialRow>
+            <S.Established>Est. 2023</S.Established>
+          </S.Social>
+          <S.Badge
+            src={unscriptedBadge}
+            alt="Featured on Unscripted, the app for photographers"
+            width={400}
+            height={313}
+            loading="lazy"
+          />
         </S.Brand>
 
         <S.NavColumn $align="end">

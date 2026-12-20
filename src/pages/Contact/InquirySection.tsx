@@ -82,9 +82,9 @@ export function InquirySection() {
 
         <S.PhotosWrap>
           <S.PhotoRunning picture={inquiryImages.running.picture} alt={inquiryImages.running.alt} sizes="20vw" />
-          <S.PhotoShoes picture={inquiryImages.shoes.picture} alt={inquiryImages.shoes.alt} sizes="17vw" />
+          <S.PhotoGrass picture={inquiryImages.grass.picture} alt={inquiryImages.grass.alt} sizes="17vw" />
           <S.PhotoProposal picture={inquiryImages.proposal.picture} alt={inquiryImages.proposal.alt} sizes="23vw" />
-          <S.PhotoTraf picture={inquiryImages.traf.picture} alt={inquiryImages.traf.alt} sizes="14vw" />
+          <S.PhotoHeels picture={inquiryImages.heels.picture} alt={inquiryImages.heels.alt} sizes="14vw" />
           <S.PhotoRing picture={inquiryImages.ring.picture} alt={inquiryImages.ring.alt} sizes="20vw" />
           <S.PhotoFlowers picture={inquiryImages.flowers.picture} alt={inquiryImages.flowers.alt} sizes="14vw" />
           <S.PhotoHands picture={inquiryImages.hands.picture} alt={inquiryImages.hands.alt} sizes="20vw" />

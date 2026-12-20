@@ -59,37 +59,49 @@ export const Cards = styled.div`
   }
 `
 
+const ruleBorder = '1px solid rgba(42, 33, 21, 0.1)'
+
 export const Card = styled.div`
   display: flex;
   flex-direction: column;
   width: 100%;
   max-width: 40rem;
-  height: clamp(22rem, 48vw, 30rem);
+  // Otherwise aspect-ratio turns min-height into a 33rem minimum width, and the side-by-side cards
+  // overflow at tablet widths.
+  min-width: 0;
+  min-height: 22rem;
+  aspect-ratio: 3 / 2;
   background: ${({ theme }) => theme.colors.ivory};
   color: ${({ theme }) => theme.colors.espresso};
   border-radius: 0.25rem;
-  padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, 1.875rem) clamp(1rem, 3vw, 1.75rem);
 `
 
 export const Category = styled.p`
-  margin: 0 0 clamp(0.75rem, 2.5vw, 1.25rem);
+  margin: 0;
+  padding-bottom: clamp(0.75rem, 2.5vw, 1rem);
+  border-bottom: ${ruleBorder};
   text-align: center;
   font-family: ${({ theme }) => theme.fonts.script};
   font-weight: 400;
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
 `
 
-// Font size is set per-quote (see quoteFontSize in TestimonialsSection.tsx) so every card can
-// share the same fixed height: long reviews shrink to fit it, short ones grow to fill it. A review
-// still too long at the minimum size (always the case on narrow screens) scrolls inside its card.
-export const Quote = styled.p<{ $fontSize: string }>`
+// Short reviews sit centered between the two rules; `safe` start-aligns long ones instead, so they
+// scroll from their first line rather than having it cut off above the scroll area.
+export const Quote = styled.p`
   flex: 1;
   min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
   overflow-y: auto;
   scrollbar-width: thin;
   margin: 0;
+  padding-block: 0.75rem;
+  border-bottom: ${ruleBorder};
   text-align: left;
   font-family: ${({ theme }) => theme.fonts.script};
-  font-size: ${({ $fontSize }) => $fontSize};
+  font-size: 0.875rem;
   line-height: 1.6;
 `
